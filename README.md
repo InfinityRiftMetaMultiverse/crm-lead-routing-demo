@@ -1,77 +1,42 @@
-# Every new lead gets an owner
+# Lead routing
 
-Leads sat in a shared inbox until someone noticed. This build finds the right rep, checks they have room, sets the follow-up and respects anyone who said stop.
+**Infinity Rift**  ·  Every new lead gets an owner
 
-**What it changes:** New leads get an owner and a follow-up, so fewer are lost.
+[Interactive demo](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/crm-lead-routing) &nbsp; · &nbsp; [Walkthrough](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/crm-lead-routing#v) &nbsp; · &nbsp; [Portfolio](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
 
-**[Run it or watch the walkthrough](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/crm-lead-routing)** · [All projects](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
+![Territory assignment at the default setting](docs/preview.png)
 
-## What this repo is
+Follow each request to a rep and check how duplicates are handled.
 
-A sample build that shows how I would approach the problem. It is not client work.
+## Try a decision
 
-- **Real here:** the decision rules in `rules.js`, the tests, and the page that runs them.
-- **Simulated here:** the cloud services, the AI model scores and all the data. Nothing is sent anywhere.
+Set **Most open leads one rep can carry** to **10 leads**, then **40 leads**. Follow **K-181** in the results.
 
-## How it works
+| Setting | Decision | Reason |
+|---|---|---|
+| 10 leads | Manager alerted, Rep A is full | 12 open leads is at or over the limit of 10 |
+| 40 leads | Rep A assigned, call task set | 12 open leads, room for more |
 
-```mermaid
-flowchart LR
-  S0["Lead arrives"] --> S1
-  S1["Clean the details"] --> S2
-  S2["Check for a match"] --> S3
-  S3["Check consent"] --> S4
-  S4["Pick a rep"] --> S5
-  S5["Set follow-up"]
-  S5 --> D{Decision}
-  D --> Done
-  D --> Person["Needs a person"]
-  D --> Stopped
+## Publication history
+
+Published as a public recreation during the week of December 14, 2026. The commit history starts with this portfolio release. This example isolates a workflow pattern from private work. The public scenario and records are illustrative. To respect client NDAs, original repositories, identities, operational records and credentials stay private.
+
+This edition runs JavaScript rules on synthetic records. Model scores and third-party responses are fixtures. No client account or live integration is required.
+
+## Run locally
+
+Open [index.html](index.html) in a browser. Use Node.js 20 or later for the tests. No dependencies or API keys are required.
+
+```sh
+npm test
+node -e "console.table(require('./rules.js').run())"
 ```
 
-Every item ends in one of three ways: done, needs a person, or stopped. Each decision comes with a reason.
+## Engineering guide
 
-## Sample results
+- [Architecture, workflow and integration boundaries](docs/architecture.md)
+- [Input samples, outputs and parameter contract](docs/contract.md)
+- [Verification matrix and release checklist](docs/verification.md)
+- [Confidentiality and security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Release history](CHANGELOG.md)
 
-With "Most open leads one rep can carry" set to 20 leads:
-
-| Item | Input | Result | What happens | Why |
-|---|---|---|---|---|
-| K-181 | North area, wants a quote | Done | Rep A assigned, call task set | 12 open leads, room for more |
-| K-182 | South area, wants a demo | Needs a person | Manager alerted, Rep C is full | 25 open leads is at or over the limit of 20 |
-| K-183 | Same person as K-181, different form | Done | Added to the existing record | Same person, so one rep keeps the lead |
-| K-184 | Asked last month not to be contacted | Stopped | No follow-up created | The do-not-contact list is checked first |
-| K-185 | Area left blank | Needs a person | Sales manager asked to pick | No area, so no guess |
-
-Move the slider on the page and the results change.
-
-## Rules it never breaks
-
-- Do-not-contact is checked first
-- One person, one record, one rep
-- A full rep is never handed more
-
-## Run it
-
-```bash
-npm test      # checks every decision, needs Node 20 or newer, nothing to install
-npm start     # opens the page on a local server
-```
-
-You can also open `index.html` directly.
-
-## Files
-
-| File | What it holds |
-|---|---|
-| `rules.js` | Sample data and the `decide` function |
-| `rules.test.js` | One test per decision, plus one for the slider |
-| `index.html` | The interactive page |
-
-## In production
-
-The full version would use Power Automate, Dynamics 365, Dataverse, Teams, Outlook, REST APIs. The rules sit between the AI step and any action, so the model suggests and plain code decides.
-
----
-
-Ethan Paulson · [Portfolio](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app) · [LinkedIn](https://www.linkedin.com/in/ethan-paulson-mba/) · ethan@infinityrift.com
+Built by [Ethan Paulson, MBA](https://www.linkedin.com/in/ethan-paulson-mba/) · [Infinity Rift](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
