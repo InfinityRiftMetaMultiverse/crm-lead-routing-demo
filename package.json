@@ -1,0 +1,13 @@
+{
+  "name": "crm-lead-routing-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Every new lead gets an owner",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes serve ."
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
